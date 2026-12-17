@@ -1,0 +1,1964 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Police Clearance Draft & Verification Tool — Elpitiya Sworn Translator</title>
+  <style>
+    :root {
+      --navy: #1b365d;
+      --navy-dark: #122642;
+      --navy-light: #e8eef6;
+      --bg: #f1f4f8;
+      --card: #ffffff;
+      --border: #cfd8e3;
+      --border-focus: #1b365d;
+      --text: #1c2430;
+      --muted: #5b6778;
+      --sinhala: #3a4a5e;
+      --green: #18794e;
+      --green-bg: #e6f6ee;
+      --green-border: #8fd3b1;
+      --amber: #9a5b00;
+      --amber-bg: #fff6e5;
+      --red: #c62828;
+      --red-bg: #fdecec;
+      --radius: 6px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 118px;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Nirmala UI", "Iskoola Pota", "Noto Sans Sinhala", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      font-size: 14px;
+    }
+
+    /* ===== Sticky Top Bar ===== */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--navy);
+      color: #fff;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.16);
+    }
+
+    .topbar-main {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 10px 14px 8px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .brand-title {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+      line-height: 1.25;
+    }
+
+    .brand-sub {
+      display: inline-block;
+      margin-top: 4px;
+      padding: 2px 9px;
+      border-radius: 4px;
+      background: #ffe8a1;
+      color: #122642;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+    }
+
+    .topbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid transparent;
+      border-radius: var(--radius);
+      padding: 7px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: background 0.15s, border-color 0.15s, transform 0.05s;
+      font-family: inherit;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-print {
+      background: #ffffff;
+      color: var(--navy-dark);
+    }
+
+    .btn-print:hover {
+      background: #e9f0fa;
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      border-color: rgba(255, 255, 255, 0.28);
+      font-size: 12px;
+      padding: 6px 10px;
+    }
+
+    .btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    .btn-danger-ghost {
+      background: rgba(220, 53, 69, 0.2);
+      color: #ffd7db;
+      border-color: rgba(255, 160, 170, 0.35);
+      font-size: 12px;
+      padding: 6px 10px;
+    }
+
+    .btn-danger-ghost:hover {
+      background: rgba(220, 53, 69, 0.4);
+      color: #fff;
+    }
+
+    /* Tab Jump Strip */
+    .tab-strip {
+      background: var(--navy-dark);
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .tab-strip-inner {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 6px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tab-link {
+      text-decoration: none;
+      color: #d6e3f5;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.08);
+      transition: background 0.15s, color 0.15s;
+      white-space: nowrap;
+    }
+
+    .tab-link:hover {
+      background: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+    }
+
+    /* ===== Main Container ===== */
+    .container {
+      max-width: 820px;
+      margin: 16px auto 48px;
+      padding: 0 12px;
+    }
+
+    .info-banner {
+      background: #e9f2fc;
+      border: 1px solid #bfd6f2;
+      border-left: 4px solid var(--navy);
+      border-radius: var(--radius);
+      padding: 10px 14px;
+      margin-bottom: 16px;
+      font-size: 12.5px;
+      color: #1f334d;
+    }
+
+    .info-banner strong {
+      color: var(--navy-dark);
+    }
+
+    /* ===== Section Cards ===== */
+    .section-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-bottom: 18px;
+      box-shadow: 0 1px 4px rgba(16, 36, 66, 0.05);
+      overflow: hidden;
+    }
+
+    .section-header {
+      background: var(--navy-light);
+      border-bottom: 1px solid #d5e0ee;
+      padding: 11px 16px;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--navy-dark);
+    }
+
+    .section-title-si {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--sinhala);
+    }
+
+    .section-body {
+      padding: 16px;
+    }
+
+    .subsection-heading {
+      margin: 18px 0 10px;
+      padding-bottom: 5px;
+      border-bottom: 1px solid #e4eaf1;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--navy);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: baseline;
+    }
+
+    .subsection-heading:first-child {
+      margin-top: 0;
+    }
+
+    /* ===== Form Controls ===== */
+    .field {
+      margin-bottom: 14px;
+    }
+
+    .field:last-child {
+      margin-bottom: 0;
+    }
+
+    .field-label {
+      display: block;
+      font-weight: 600;
+      font-size: 13.5px;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .field-label .req {
+      color: var(--red);
+      margin-left: 2px;
+    }
+
+    .label-si {
+      display: inline-block;
+      font-weight: 500;
+      font-size: 12.5px;
+      color: var(--sinhala);
+      margin-left: 6px;
+    }
+
+    .field-hint {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    .input-row {
+      display: flex;
+      align-items: stretch;
+      gap: 7px;
+    }
+
+    .input-row textarea + .copy-btn {
+      align-self: flex-start;
+      height: 36px;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    input[type="date"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid #b9c5d4;
+      border-radius: var(--radius);
+      font-size: 14px;
+      font-family: inherit;
+      color: var(--text);
+      background: #fff;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    input[type="date"] {
+      max-width: 210px;
+    }
+
+    textarea {
+      min-height: 74px;
+      resize: vertical;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--border-focus);
+      box-shadow: 0 0 0 3px rgba(27, 54, 93, 0.14);
+    }
+
+    input:disabled,
+    select:disabled,
+    textarea:disabled {
+      background: #edf1f5;
+      color: #7c8796;
+      cursor: not-allowed;
+    }
+
+    /* Copy Button */
+    .copy-btn {
+      flex: 0 0 auto;
+      min-width: 78px;
+      padding: 0 11px;
+      border: 1px solid #9eb2ca;
+      border-radius: var(--radius);
+      background: #f5f8fc;
+      color: var(--navy-dark);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      font-family: inherit;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
+      user-select: none;
+    }
+
+    .copy-btn:hover {
+      background: #e2ecf8;
+      border-color: var(--navy);
+    }
+
+    .copy-btn.copied {
+      background: var(--green-bg);
+      border-color: var(--green-border);
+      color: var(--green);
+    }
+
+    .copy-btn.empty-flash {
+      background: var(--amber-bg);
+      border-color: #f0c27b;
+      color: var(--amber);
+    }
+
+    /* Date Row with live MM/DD/YYYY preview */
+    .date-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .date-badge {
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 4px;
+      background: #eef3f9;
+      color: var(--navy);
+      border: 1px solid #d2deec;
+      display: none;
+    }
+
+    .date-badge.visible {
+      display: inline-block;
+    }
+
+    .age-badge {
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 4px;
+      background: var(--green-bg);
+      color: var(--green);
+      border: 1px solid var(--green-border);
+      display: none;
+    }
+
+    .age-badge.visible {
+      display: inline-block;
+    }
+
+    /* Validation Pill */
+    .validation-msg {
+      font-size: 12px;
+      margin-top: 4px;
+      font-weight: 600;
+      display: none;
+    }
+
+    .validation-msg.ok {
+      display: block;
+      color: var(--green);
+    }
+
+    .validation-msg.err {
+      display: block;
+      color: var(--red);
+    }
+
+    /* Radio Groups */
+    .radio-group {
+      display: flex;
+      gap: 18px;
+      align-items: center;
+      padding: 4px 0;
+    }
+
+    .radio-option {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .radio-option input[type="radio"] {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--navy);
+      cursor: pointer;
+    }
+
+    /* Residence Address Cards (1 to 5) */
+    .address-block {
+      border: 1px solid #cbd6e4;
+      border-radius: 7px;
+      background: #fafcff;
+      padding: 13px 14px;
+      margin-bottom: 12px;
+    }
+
+    .address-block-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px dashed #d3dde9;
+    }
+
+    .address-block-title {
+      font-weight: 700;
+      font-size: 13.5px;
+      color: var(--navy);
+    }
+
+    .btn-remove-addr {
+      background: var(--red-bg);
+      color: var(--red);
+      border: 1px solid #f2b8b5;
+      border-radius: 4px;
+      padding: 3px 9px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .btn-remove-addr:hover {
+      background: #fad4d4;
+    }
+
+    .btn-add-addr {
+      background: #fff;
+      color: var(--navy);
+      border: 1.5px solid var(--navy);
+      border-radius: var(--radius);
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      margin-top: 2px;
+    }
+
+    .btn-add-addr:hover:not(:disabled) {
+      background: var(--navy-light);
+    }
+
+    .btn-add-addr:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    /* Document Checklist */
+    .doc-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .doc-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid #d5dfe9;
+      border-radius: var(--radius);
+      background: #fbfcfe;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .doc-item:hover {
+      background: #f2f7fd;
+    }
+
+    .doc-item.checked {
+      background: var(--green-bg);
+      border-color: var(--green-border);
+    }
+
+    .doc-item input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      accent-color: var(--green);
+      cursor: pointer;
+      flex: 0 0 auto;
+    }
+
+    .doc-name {
+      font-weight: 600;
+      font-size: 13.5px;
+      color: var(--text);
+    }
+
+    .doc-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* Footer on Screen */
+    .screen-footer {
+      text-align: center;
+      font-size: 13.5px;
+      color: var(--navy-dark);
+      background: #eef4fb;
+      border: 1.5px solid #1b365d;
+      border-radius: 8px;
+      margin-top: 24px;
+      padding: 14px 16px;
+      line-height: 1.7;
+    }
+
+    .brand-highlight {
+      display: inline-block;
+      background: #ffe8a1;
+      color: #122642;
+      font-weight: 800;
+      font-size: 1.08em;
+      padding: 1px 7px;
+      border-radius: 4px;
+      border: 1px solid #d4a017;
+    }
+
+    .screen-footer-en {
+      margin-top: 5px;
+      font-size: 13px;
+      color: #2b3a4d;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      background: #1c2430;
+      color: #fff;
+      padding: 9px 14px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(8px);
+      transition: opacity 0.18s, transform 0.18s;
+      z-index: 200;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ===== Print-Only Verification View ===== */
+    #print-view {
+      display: none;
+    }
+
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 12mm 13mm;
+      }
+
+      body {
+        background: #ffffff;
+        color: #000000;
+        font-size: 11px;
+        line-height: 1.35;
+      }
+
+      .topbar,
+      .container,
+      .toast {
+        display: none !important;
+      }
+
+      #print-view {
+        display: block !important;
+      }
+
+      .p-brand-top {
+        background: #1b365d !important;
+        color: #ffffff !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+        padding: 5px 10px;
+        border-radius: 4px;
+        margin-bottom: 7px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.3px;
+      }
+
+      .p-brand-top-highlight {
+        background: #ffe8a1 !important;
+        color: #122642 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+        padding: 1px 7px;
+        border-radius: 3px;
+        font-weight: 800;
+      }
+
+      .p-header {
+        border-bottom: 2px solid #1b365d;
+        padding-bottom: 6px;
+        margin-bottom: 8px;
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+      }
+
+      .p-title {
+        font-size: 15px;
+        font-weight: 700;
+        color: #1b365d;
+        margin: 0;
+      }
+
+      .p-title-si {
+        font-size: 12px;
+        font-weight: 600;
+        color: #222;
+        margin-top: 2px;
+      }
+
+      .p-meta {
+        text-align: right;
+        font-size: 10px;
+        color: #444;
+      }
+
+      .p-date-notice {
+        border: 1.5px solid #1b365d;
+        background: #f2f6fb !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+        padding: 6px 9px;
+        margin-bottom: 10px;
+        border-radius: 4px;
+        font-size: 11px;
+      }
+
+      .p-section {
+        margin-bottom: 9px;
+        page-break-inside: avoid;
+      }
+
+      .p-section-allow-break {
+        margin-bottom: 9px;
+      }
+
+      .p-section-title {
+        background: #e8eef6 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+        color: #122642;
+        font-weight: 700;
+        font-size: 11.5px;
+        padding: 4px 8px;
+        border: 1px solid #b8c6d8;
+        border-bottom: none;
+      }
+
+      .p-table {
+        width: 100%;
+        border-collapse: collapse;
+        table-layout: fixed;
+      }
+
+      .p-table th,
+      .p-table td {
+        border: 1px solid #c3cdd9;
+        padding: 4px 7px;
+        vertical-align: top;
+        text-align: left;
+        word-wrap: break-word;
+      }
+
+      .p-table th {
+        width: 44%;
+        font-weight: 600;
+        background: #fafbfd !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+        color: #1f2937;
+      }
+
+      .p-table td {
+        width: 56%;
+        font-weight: 600;
+        color: #000;
+        white-space: pre-wrap;
+      }
+
+      .p-si {
+        display: block;
+        font-weight: 400;
+        font-size: 10px;
+        color: #374151;
+      }
+
+      .p-subhead {
+        background: #f3f6fa !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+        font-weight: 700;
+        color: #1b365d;
+      }
+
+      .p-empty {
+        color: #777;
+        font-weight: 400;
+        font-style: italic;
+      }
+
+      .p-doc-grid {
+        width: 100%;
+        border-collapse: collapse;
+      }
+
+      .p-doc-grid td {
+        border: 1px solid #c3cdd9;
+        padding: 4px 7px;
+        width: 50%;
+        font-size: 10.5px;
+      }
+
+      .p-footer {
+        margin-top: 14px;
+        padding: 9px 12px;
+        border: 2px solid #1b365d;
+        border-radius: 5px;
+        background: #eef4fb !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+        text-align: center;
+        font-size: 11.5px;
+        color: #122642;
+        line-height: 1.6;
+        page-break-inside: avoid;
+      }
+
+      .p-footer strong {
+        color: #122642;
+      }
+
+      .p-footer-si {
+        font-size: 12px;
+        font-weight: 600;
+        color: #122642;
+      }
+
+      .p-footer-en {
+        margin-top: 4px;
+        font-size: 11px;
+        color: #1f2e42;
+      }
+
+      .p-brand-highlight {
+        display: inline-block;
+        background: #ffe8a1 !important;
+        color: #122642 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+        font-weight: 800;
+        font-size: 13px;
+        padding: 1px 7px;
+        border-radius: 3px;
+        border: 1px solid #c99700;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Top Bar -->
+  <header class="topbar">
+    <div class="topbar-main">
+      <div>
+        <div class="brand-title">Sri Lanka Police Clearance — Draft &amp; Copy Tool</div>
+        <div class="brand-sub">ඇල්පිටිය භාෂා පරිවර්තන සේවය • Elpitiya Sworn Translator</div>
+      </div>
+      <div class="topbar-actions">
+        <button type="button" class="btn btn-print" id="btnPrint">🖨️ Print for Checking</button>
+        <button type="button" class="btn btn-ghost" id="btnResetMarks" title="Clear green 'Copied' highlights without deleting typed data">Reset Copy Marks</button>
+        <button type="button" class="btn btn-danger-ghost" id="btnClear">Clear Form</button>
+      </div>
+    </div>
+    <nav class="tab-strip" aria-label="Form sections">
+      <div class="tab-strip-inner">
+        <a class="tab-link" href="#sec-1">1. About you</a>
+        <a class="tab-link" href="#sec-2">2. Your situation</a>
+        <a class="tab-link" href="#sec-3">3. Where you have lived</a>
+        <a class="tab-link" href="#sec-4">4. Contact &amp; delivery</a>
+        <a class="tab-link" href="#sec-5">5. Documents</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Interactive Form -->
+  <main class="container">
+    <div class="info-banner">
+      <strong>Quick Workflow:</strong> Fill the form below at your own pace, click <strong>Print for Checking</strong> so the applicant can verify all details, then open the official Police portal side-by-side and use the <strong>Copy</strong> buttons to paste quickly before the 15-minute limit.
+    </div>
+
+    <form id="clearanceForm" autocomplete="off">
+
+      <!-- ==================== SECTION 1: ABOUT YOU ==================== -->
+      <section class="section-card" id="sec-1">
+        <div class="section-header">
+          <h2 class="section-title">1. About you</h2>
+          <span class="section-title-si">1. ඔබ පිළිබඳ විස්තර</span>
+        </div>
+        <div class="section-body">
+
+          <div class="subsection-heading">
+            <span>Application type</span>
+            <span class="label-si">අයදුම්පත් වර්ගය</span>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="applicationType">
+              Application type<span class="req">*</span>
+              <span class="label-si">අයදුම්පත් වර්ගය</span>
+            </label>
+            <select id="applicationType" data-default="New application"></select>
+          </div>
+
+          <div class="subsection-heading">
+            <span>About you</span>
+            <span class="label-si">පුද්ගලික තොරතුරු</span>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="passportNumber">
+              Passport number<span class="req">*</span>
+              <span class="label-si">විදේශ ගමන් බලපත්‍ර අංකය</span>
+            </label>
+            <div class="input-row">
+              <input type="text" id="passportNumber" placeholder="e.g. N9699716" />
+              <button type="button" class="copy-btn" data-copy="passportNumber">Copy</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="passportName">
+              Full name as on your passport<span class="req">*</span>
+              <span class="label-si">විදේශ ගමන් බලපත්‍රයේ සඳහන් සම්පූර්ණ නම</span>
+            </label>
+            <div class="input-row">
+              <input type="text" id="passportName" placeholder="Full name exactly as on passport" />
+              <button type="button" class="copy-btn" data-copy="passportName">Copy</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="passportIssueDate">
+              Passport issue date
+              <span class="label-si">විදේශ ගමන් බලපත්‍රය නිකුත් කළ දිනය</span>
+            </label>
+            <div class="date-row">
+              <input type="date" id="passportIssueDate" />
+              <span class="date-badge" id="passportIssueDateBadge"></span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="nicNumber">
+              NIC number
+              <span class="label-si">ජාතික හැඳුනුම්පත් අංකය</span>
+            </label>
+            <div class="field-hint">Old NIC: 9 digits followed by V or X (e.g. 123456789V). New NIC: 12 digits (e.g. 200012345678).</div>
+            <div class="input-row">
+              <input type="text" id="nicNumber" placeholder="e.g. 199402103126 or 940213126V" />
+              <button type="button" class="copy-btn" data-copy="nicNumber">Copy</button>
+            </div>
+            <div class="validation-msg" id="nicValidation"></div>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="nicName">
+              Full name as on your NIC
+              <span class="label-si">ජාතික හැඳුනුම්පතේ සඳහන් සම්පූර්ණ නම</span>
+            </label>
+            <div class="input-row">
+              <input type="text" id="nicName" placeholder="Full name as on NIC" />
+              <button type="button" class="copy-btn" data-copy="nicName">Copy</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="dob">
+              Date of birth<span class="req">*</span>
+              <span class="label-si">උපන් දිනය</span>
+            </label>
+            <div class="date-row">
+              <input type="date" id="dob" />
+              <span class="date-badge" id="dobBadge"></span>
+              <span class="age-badge" id="ageBadge"></span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="sex">
+              Sex<span class="req">*</span>
+              <span class="label-si">ස්ත්‍රී / පුරුෂ භාවය</span>
+            </label>
+            <select id="sex"></select>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="certName">
+              Which name should be printed on the certificate?<span class="req">*</span>
+              <span class="label-si">සහතිකයේ මුද්‍රණය කළ යුතු නම</span>
+            </label>
+            <div class="field-hint" id="certNameHint">Choose whether the NIC or Passport name and number will be printed on the certificate.</div>
+            <select id="certName"></select>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ==================== SECTION 2: YOUR SITUATION ==================== -->
+      <section class="section-card" id="sec-2">
+        <div class="section-header">
+          <h2 class="section-title">2. Your situation</h2>
+          <span class="section-title-si">2. ඔබගේ තත්ත්වය</span>
+        </div>
+        <div class="section-body">
+
+          <div class="field">
+            <label class="field-label" for="nationality">
+              Nationality<span class="req">*</span>
+              <span class="label-si">ජාතිකත්වය</span>
+            </label>
+            <select id="nationality" data-default="Sri Lankan"></select>
+          </div>
+
+          <div class="field">
+            <span class="field-label">
+              Were you a citizen of Sri Lanka?
+              <span class="label-si">ඔබ ශ්‍රී ලංකාවේ පුරවැසියෙකු වූවාද?</span>
+            </span>
+            <div class="radio-group">
+              <label class="radio-option">
+                <input type="radio" name="wasCitizen" value="Yes" checked /> Yes (ඔව්)
+              </label>
+              <label class="radio-option">
+                <input type="radio" name="wasCitizen" value="No" /> No (නැත)
+              </label>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="citizenshipDate">
+              Date citizenship was obtained
+              <span class="label-si">පුරවැසිභාවය ලබාගත් දිනය</span>
+            </label>
+            <div class="field-hint">Disabled automatically for Sri Lankan nationals (same as official portal).</div>
+            <div class="date-row">
+              <input type="date" id="citizenshipDate" disabled />
+              <span class="date-badge" id="citizenshipDateBadge"></span>
+            </div>
+          </div>
+
+          <div class="field">
+            <span class="field-label">
+              Did you leave Sri Lanka before the age of 16?
+              <span class="label-si">වයස අවුරුදු 16ට පෙර ශ්‍රී ලංකාවෙන් පිටව ගියාද?</span>
+            </span>
+            <div class="radio-group">
+              <label class="radio-option">
+                <input type="radio" name="leftBefore16" value="Yes" /> Yes (ඔව්)
+              </label>
+              <label class="radio-option">
+                <input type="radio" name="leftBefore16" value="No" checked /> No (නැත)
+              </label>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="applyingCountry">
+              Which country are you applying for?<span class="req">*</span>
+              <span class="label-si">ඔබ අයදුම් කරන රට</span>
+            </label>
+            <select id="applyingCountry"></select>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="refEmbassy">
+              Reference high commission/embassy/consulate<span class="req">*</span>
+              <span class="label-si">අදාළ මහ කොමසාරිස් / තානාපති / කොන්සල් කාර්යාලය</span>
+            </label>
+            <div class="field-hint">Optional note for printout (the live portal shows a country-specific dropdown here and auto-fills the two boxes below).</div>
+            <div class="input-row">
+              <input type="text" id="refEmbassy" placeholder="e.g. EMBASSY OF THE REPUBLIC OF KOREA - COLOMBO" />
+              <button type="button" class="copy-btn" data-copy="refEmbassy">Copy</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="embassyName">
+              High Commission/Embassy/Consulate Name (Addressee &amp; Authority)<span class="req">*</span>
+              <span class="label-si">තානාපති / මහ කොමසාරිස් කාර්යාලයේ නම</span>
+            </label>
+            <div class="input-row">
+              <input type="text" id="embassyName" placeholder="e.g. H.E. THE AMBASSADOR, EMBASSY OF ..." />
+              <button type="button" class="copy-btn" data-copy="embassyName">Copy</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="embassyAddress">
+              Indicate address of the High Commission/Embassy/Consulate<span class="req">*</span>
+              <span class="label-si">සහතිකය යොමු කළ යුතු තානාපති කාර්යාලයේ ලිපිනය</span>
+            </label>
+            <div class="input-row">
+              <textarea id="embassyAddress" placeholder="e.g. COLOMBO"></textarea>
+              <button type="button" class="copy-btn" data-copy="embassyAddress">Copy</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="maritalStatus">
+              Marital status<span class="req">*</span>
+              <span class="label-si">විවාහක / අවිවාහක බව</span>
+            </label>
+            <select id="maritalStatus"></select>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="occupation">
+              Occupation
+              <span class="label-si">රැකියාව</span>
+            </label>
+            <div class="input-row">
+              <input type="text" id="occupation" placeholder="e.g. Driver, Technician, Student" />
+              <button type="button" class="copy-btn" data-copy="occupation">Copy</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="reason">
+              Why do you need the certificate?<span class="req">*</span>
+              <span class="label-si">සහතිකය අවශ්‍ය වන හේතුව</span>
+            </label>
+            <select id="reason"></select>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ==================== SECTION 3: WHERE YOU HAVE LIVED ==================== -->
+      <section class="section-card" id="sec-3">
+        <div class="section-header">
+          <h2 class="section-title">3. Where you have lived</h2>
+          <span class="section-title-si">3. ඔබ පදිංචිව සිටි ස්ථාන</span>
+        </div>
+        <div class="section-body">
+
+          <div class="field">
+            <label class="field-label" for="presentAddressSL">
+              Present Address in Sri Lanka
+              <span class="label-si">ශ්‍රී ලංකාවේ වර්තමාන ලිපිනය</span>
+            </label>
+            <div class="field-hint">This address will be printed as your address on the certificate. Please enter accurately.</div>
+            <div class="input-row">
+              <textarea id="presentAddressSL" placeholder="Enter present residential address in Sri Lanka"></textarea>
+              <button type="button" class="copy-btn" data-copy="presentAddressSL">Copy</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="presentAddressOverseas">
+              Present Address (Overseas)
+              <span class="label-si">විදේශීය වර්තමාන ලිපිනය</span>
+            </label>
+            <div class="input-row">
+              <textarea id="presentAddressOverseas" placeholder="Leave blank if currently residing in Sri Lanka"></textarea>
+              <button type="button" class="copy-btn" data-copy="presentAddressOverseas">Copy</button>
+            </div>
+          </div>
+
+          <div class="subsection-heading">
+            <span>Places of residence for the period certificate is required</span>
+            <span class="label-si">සහතිකය අවශ්‍ය කාලසීමාව තුළ පදිංචිව සිටි ස්ථාන (උපරිම ලිපින 5)</span>
+          </div>
+          <div class="field-hint" style="margin-bottom: 10px;">
+            Mention only the residential addresses and police areas in Sri Lanka where the applicant resided, along with the exact dates of stay.
+          </div>
+
+          <div id="residenceContainer"></div>
+
+          <button type="button" class="btn-add-addr" id="btnAddAddress">+ Add another address (තවත් ලිපිනයක් එක් කරන්න)</button>
+
+        </div>
+      </section>
+
+      <!-- ==================== SECTION 4: CONTACT AND DELIVERY ==================== -->
+      <section class="section-card" id="sec-4">
+        <div class="section-header">
+          <h2 class="section-title">4. Contact and delivery</h2>
+          <span class="section-title-si">4. සම්බන්ධතා සහ තැපැල් විස්තර</span>
+        </div>
+        <div class="section-body">
+
+          <div class="field">
+            <label class="field-label" for="email">
+              Email address<span class="req">*</span>
+              <span class="label-si">විද්‍යුත් තැපැල් ලිපිනය</span>
+            </label>
+            <div class="input-row">
+              <input type="email" id="email" placeholder="e.g. name@gmail.com" />
+              <button type="button" class="copy-btn" data-copy="email">Copy</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="diallingCode">
+              Country dialling code<span class="req">*</span>
+              <span class="label-si">රටේ දුරකථන කේතය</span>
+            </label>
+            <select id="diallingCode" data-default="Sri Lanka (+94)"></select>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="mobileNumber">
+              Mobile number<span class="req">*</span>
+              <span class="label-si">ජංගම දුරකථන අංකය</span>
+            </label>
+            <div class="field-hint">Enter without leading 0 if using +94 (e.g. 767872925).</div>
+            <div class="input-row">
+              <input type="tel" id="mobileNumber" placeholder="e.g. 767872925" />
+              <button type="button" class="copy-btn" data-copy="mobileNumber">Copy</button>
+            </div>
+          </div>
+
+          <div class="subsection-heading">
+            <span>Where should we post the certificate?</span>
+            <span class="label-si">සහතිකය තැපැල් කළ යුතු ලිපිනය</span>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="postAddr1">
+              Address line 1<span class="req">*</span>
+              <span class="label-si">ලිපිනය පේළිය 1</span>
+            </label>
+            <div class="input-row">
+              <input type="text" id="postAddr1" placeholder="e.g. 211/2/1" />
+              <button type="button" class="copy-btn" data-copy="postAddr1">Copy</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="postAddr2">
+              Address line 2
+              <span class="label-si">ලිපිනය පේළිය 2</span>
+            </label>
+            <div class="input-row">
+              <input type="text" id="postAddr2" placeholder="e.g. PITIGALA ROAD, IGALA" />
+              <button type="button" class="copy-btn" data-copy="postAddr2">Copy</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="postCity">
+              City
+              <span class="label-si">නගරය</span>
+            </label>
+            <div class="input-row">
+              <input type="text" id="postCity" placeholder="e.g. ELPITIYA" />
+              <button type="button" class="copy-btn" data-copy="postCity">Copy</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="postProvince">
+              State or province
+              <span class="label-si">පළාත</span>
+            </label>
+            <div class="input-row">
+              <input type="text" id="postProvince" placeholder="e.g. SOUTHERN" />
+              <button type="button" class="copy-btn" data-copy="postProvince">Copy</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="postCode">
+              Postal code
+              <span class="label-si">තැපැල් කේතය</span>
+            </label>
+            <div class="input-row">
+              <input type="text" id="postCode" placeholder="e.g. 80400" />
+              <button type="button" class="copy-btn" data-copy="postCode">Copy</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="postalCountry">
+              Country<span class="req">*</span>
+              <span class="label-si">රට</span>
+            </label>
+            <select id="postalCountry" data-default="Sri Lanka"></select>
+          </div>
+
+          <div class="field">
+            <span class="field-label">
+              Were you referred by the Bureau of Foreign Employment?
+              <span class="label-si">ශ්‍රී ලංකා විදේශ සේවා නියුක්ති කාර්යාංශය මගින් යොමු කළාද?</span>
+            </span>
+            <div class="radio-group">
+              <label class="radio-option">
+                <input type="radio" name="referredBFE" value="Yes" /> Yes (ඔව්)
+              </label>
+              <label class="radio-option">
+                <input type="radio" name="referredBFE" value="No" checked /> No (නැත)
+              </label>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ==================== SECTION 5: DOCUMENTS CHECKLIST ==================== -->
+      <section class="section-card" id="sec-5">
+        <div class="section-header">
+          <h2 class="section-title">5. Documents (Readiness Checklist)</h2>
+          <span class="section-title-si">5. අවශ්‍ය ලේඛන සූදානම් කිරීමේ පිරික්සුම් ලැයිස්තුව</span>
+        </div>
+        <div class="section-body">
+          <div class="field-hint" style="margin-bottom: 12px;">
+            Each file uploaded to the Police portal must be a <strong>JPEG image or PDF</strong> and <strong>less than 1 MB</strong> in size. Tick each document once prepared and verified:
+          </div>
+
+          <div class="doc-list">
+            <label class="doc-item">
+              <input type="checkbox" id="docPassportPhoto" />
+              <div>
+                <div class="doc-name">Passport — photograph page <span class="req">*</span></div>
+                <div class="doc-sub">විදේශ ගමන් බලපත්‍රය — ඡායාරූප පිටුව (අනිවාර්යයි)</div>
+              </div>
+            </label>
+
+            <label class="doc-item">
+              <input type="checkbox" id="docPassportBack" />
+              <div>
+                <div class="doc-name">Passport — back page <span class="req">*</span></div>
+                <div class="doc-sub">විදේශ ගමන් බලපත්‍රය — පිටුපස පිටුව / රටවල් වලංගුතා පිටුව (අනිවාර්යයි)</div>
+              </div>
+            </label>
+
+            <label class="doc-item">
+              <input type="checkbox" id="docNicFront" />
+              <div>
+                <div class="doc-name">NIC — front <span class="req">*</span></div>
+                <div class="doc-sub">ජාතික හැඳුනුම්පත — ඉදිරිපස (අනිවාර්යයි)</div>
+              </div>
+            </label>
+
+            <label class="doc-item">
+              <input type="checkbox" id="docNicBack" />
+              <div>
+                <div class="doc-name">NIC — back <span class="req">*</span></div>
+                <div class="doc-sub">ජාතික හැඳුනුම්පත — පිටුපස (අනිවාර්යයි)</div>
+              </div>
+            </label>
+
+            <label class="doc-item">
+              <input type="checkbox" id="docBirthCert" />
+              <div>
+                <div class="doc-name">Birth certificate (Optional)</div>
+                <div class="doc-sub">උප්පැන්න සහතිකය (අත්‍යවශ්‍ය නොවේ)</div>
+              </div>
+            </label>
+
+            <label class="doc-item">
+              <input type="checkbox" id="docAffidavit" />
+              <div>
+                <div class="doc-name">Affidavit (Optional)</div>
+                <div class="doc-sub">දිවුරුම් ප්‍රකාශය (අත්‍යවශ්‍ය නොවේ)</div>
+              </div>
+            </label>
+          </div>
+        </div>
+      </section>
+
+    </form>
+
+    <div class="screen-footer">
+      <div>පොලිස් නිෂ්කාශන වාර්තාව කලබල නැතුව අවධානයෙන් සූදානම් කරගැනීම සඳහා <span class="brand-highlight">“ඇල්පිටිය භාෂා පරිවර්තන සේවය”</span> විසින් මෙම මෘදුකාංගය නිෂ්පාදනය කරන ලදී.</div>
+      <div class="screen-footer-en">Software developed by <strong style="font-size: 14px; color: #122642;">Elpitiya Sworn Translator</strong></div>
+    </div>
+  </main>
+
+  <!-- Print-Only Container (Populated dynamically before window.print) -->
+  <div id="print-view"></div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // Exact dropdown options imported from Sri Lanka Police Clearance Portal
+    const DROPDOWNS = {"applicationType": ["Please choose", "New application", "Renewal"], "sex": ["Please choose", "Male", "Female"], "certName": ["Please choose", "NIC", "PASSPORT"], "nationality": ["Please choose", "Afghan", "Albanian", "Algerian", "American Samoan", "Andorran", "Angolan", "Anguillan", "Antarctican", "Antiguan", "Argentinian", "Armenian", "Aruban", "Ascension Islander", "Australian", "Australian External Territory Citizen", "Austrian", "Azerbaijani", "Bahamian", "Bahraini", "Bangladeshi", "Barbadian", "Barbudan", "Belarusian/Belarusan", "Belgian", "Belizean", "Beninese", "Bermudian", "Bhutanese", "Bolivian", "Bosnian", "Botswanan", "Brazilian", "British", "Bruneian", "Bulgarian", "Burkinese", "Burundian", "Cambodian", "Cameroonian", "Canadian", "Cape Verdean", "Caymen Islander", "Central African", "Chadian", "Chilean", "Chinese", "Christmas Islander", "Cocos-Keeling Islander", "Colombian", "Comorian", "Congolese", "Congolese", "Cook Islander", "Costa Rican", "Ivoirian", "Croat or Croatian", "Cuban", "Curacaoan", "Cypriot", "Czech", "Danish", "Diego Garcia Islander", "Djiboutian", "Dominican", "Dominican", "Timorese", "Ecuadorean", "Egyptian", "Salvadorean", "Equatorial Guinean/Equatoguinean", "Eritrean", "Estonian", "Ethiopian", "Falkland Islander(Malvinas)", "Faroe Islander", "Fijian", "Finnish", "French", "Antillean", "French Guianese", "French Polynesian", "Gabonese", "Gambian", "Georgian", "German", "Ghanaian", "Gibraltarian", "Greek", "Greenlander", "Grenadian", "Guadeloupian", "Guamanian", "Guantanamo Bay Citizen", "Guatemalan", "Guinean", "Bissau-Guinean", "Guyanese", "Haitian", "Honduran", "Hong Konger", "Hungarian", "Icelandic", "Indian", "Indonesian", "Iranian", "Iraqi", "Irish", "Israeli", "Italian", "Jamaican", "Japanese", "Jordanian", "Kazakh", "Kenyan", "I-Kiribati", "North Korean", "South Korean", "Kosovar", "Kuwaiti", "Kyrgyzstani", "Laotian", "Latvian", "Lebanese", "Mosotho", "Liberian", "Libyan", "Liechtensteiner", "Lithuanian", "Luxembourger", "Macanese", "Macedonian", "Madagascan/Malagasy", "Malawian", "Malaysian", "Maldivian", "Malian", "Maltese", "Mauritanian", "Mauritian", "Mexican", "Moldovan", "Monacan/Monegasque", "Mongolian", "Montenegrin", "Montserratian", "Moroccan", "Mozambican", "Burmese", "Namibian", "Nauruan", "Nepalese", "Dutch", "Dutch Antillean", "New Caledonian", "New Zealander", "Nicaraguan", "Nigerien", "Nigerian", "Niuean", "Norfolk Islander", "Northern Mariana Islander", "Norwegian", "Omani", "Pakistani", "Palauan", "Palestinian", "Panamanian", "Papua New Guinean/Guinean", "Paraguayan", "Peruvian", "Philippine", "Polish", "Portuguese", "Puerto Rican", "Qatari", "Reunionese", "Romanian", "Russian", "Rwandan", "Samoan", "Sammarinese", "Sao Tomean", "Saudi Arabian or Saudi", "Senegalese", "Serb or Serbian", "Seychellois", "Sierra Leonian", "Singaporean", "Slovak", "Slovene or Slovenian", "Solomon Islander", "Somali", "South African", "Spanish", "Sri Lankan", "Saint Helenian", "Kittitian/Nevisian", "St. Lucian", "French", "Vincentian", "Sudanese", "Surinamese", "Swazi", "Swedish", "Swiss", "Syrian", "Taiwanese", "Tajik or Tadjik", "Tanzanian", "Thai", "Togolese", "Tokelauan", "Tongan", "Trinidadian/Tobagan/Tobagonian", "Tunisian", "Turkish", "Turkmen/Turkoman", "Turks and Caicos Islander", "Tuvaluan", "Ugandan", "Ukrainian", "Emirati", "British", "US Citizen", "Uruguayan", "Virgin Islander", "Uzbek", "Vanuatuan", "Vatican City Citizen", "Venezuelan", "Vietnamese", "Wake Islander", "Wallis and Futuna Islander", "Yemeni", "Zambian", "Zimbabwean"], "applyingCountry": ["Please choose", "Afghanistan", "Albania", "Algeria", "American Samoa", "Andorra", "Angola", "Anguilla", "Antarctica", "Antigua", "Argentina", "Armenia", "Aruba", "Ascension", "Australia", "Australian External Territories", "Austria", "Azerbaijan", "Bahamas", "Bahrain", "Bangladesh", "Barbados", "Barbuda", "Belarus", "Belgium", "Belize", "Benin", "Bermuda", "Bhutan", "Bolivia", "Bosnia & Herzegovina", "Botswana", "Brazil", "British Virgin Islands", "Brunei Darussalam", "Bulgaria", "Burkina Faso", "Burundi", "Cambodia", "Cameroon", "Canada", "Cape Verde Islands", "Cayman Islands", "Central African Republic", "Chad", "Chile", "China (PRC)", "Christmas Island", "Cocos-Keeling Islands", "Colombia", "Comoros", "Congo", "Congo, Dem. Rep. of (former Zaire)", "Cook Islands", "Costa Rica", "Cote d'Ivoire (Ivory Coast)", "Croatia", "Cuba", "Curacao", "Cyprus", "Czech Republic", "Denmark", "Diego Garcia", "Djibouti", "Dominica", "Dominican Republic", "East Timor", "Ecuador", "Egypt", "El Salvador", "Equatorial Guinea", "Eritrea", "Estonia", "Ethiopia", "Falkland Islands (Malvinas)", "Faroe Islands", "Fiji Islands", "Finland", "France", "French Antilles", "French Guiana", "French Polynesia", "Gabonese Republic", "Gambia", "Georgia", "Germany", "Ghana", "Gibraltar", "Greece", "Greenland", "Grenada", "Guadeloupe", "Guam", "Guantanamo Bay", "Guatemala", "Guinea", "Guinea-Bissau", "Guyana", "Haiti", "Honduras", "Hong Kong", "Hungary", "Iceland", "India", "Indonesia", "Iran", "Iraq", "Ireland", "Israel", "Italy", "Jamaica", "Japan", "Jordan", "Kazakhstan", "Kenya", "Kiribati", "Korea (North)", "Korea (South)", "Kosovo", "Kuwait", "Kyrgyz Republic", "Laos", "Latvia", "Lebanon", "Lesotho", "Liberia", "Libya", "Liechtenstein", "Lithuania", "Luxembourg", "Macao", "Macedonia (Former Yugoslav Rep of.)", "Madagascar", "Malawi", "Malaysia", "Maldives", "Mali Republic", "Malta", "Mauritania", "Mauritius", "Mexico", "Moldova", "Monaco", "Mongolia", "Montenegro", "Montserrat", "Morocco", "Mozambique", "Myanmar", "Namibia", "Nauru", "Nepal", "Netherlands", "Netherlands Antilles", "New Caledonia", "New Zealand", "Nicaragua", "Niger", "Nigeria", "Niue", "Norfolk Island", "Northern Marianas Islands", "Norway", "Oman", "Pakistan", "Palau", "Palestinian Settlements", "Panama", "Papua New Guinea", "Paraguay", "Peru", "Philippines", "Poland", "Portugal", "Puerto Rico", "Qatar", "Reunion Island", "Romania", "Russia", "Rwandese Republic", "Samoa", "San Marino", "Sao Tome and Principe", "Saudi Arabia", "Senegal", "Serbia", "Seychelles Republic", "Sierra Leone", "Singapore", "Slovak Republic", "Slovenia", "Solomon Islands", "Somali Democratic Republic", "South Africa", "Spain", "Sri Lanka", "St. Helena", "St. Kitts/Nevis", "St. Lucia", "St. Pierre & Miquelon", "St. Vincent & Grenadines", "Sudan", "Suriname", "Swaziland", "Sweden", "Switzerland", "Syria", "Taiwan", "Tajikistan", "Tanzania", "Thailand", "Togolese Republic", "Tokelau", "Tonga Islands", "Trinidad & Tobago", "Tunisia", "Turkey", "Turkmenistan", "Turks and Caicos Islands", "Tuvalu", "Uganda", "Ukraine", "United Arab Emirates", "United Kingdom", "United States of America", "Uruguay", "US Virgin Islands", "Uzbekistan", "Vanuatu", "Vatican City", "Venezuela", "Vietnam", "Wake Island", "Wallis and Futuna Islands", "Yemen", "Zambia", "Zimbabwe"], "maritalStatus": ["Please choose", "Unmarried", "Married", "Divorced", "Widow", "Rev."], "reason": ["Please choose", "Employment", "Resident Visa", "Temporary Visa", "Student", "Scholarship", "Not Given"], "policeStation": ["Please choose", "Achchuweli", "Adappan", "Agalawatta", "Agarapathana", "Agbopura", "Ahangama", "Ahungalla", "Akkaraipattu", "Akkarayankulam", "Akmeemana", "Akuressa", "Aladeniya", "Alawathugoda", "Alawwa", "Alubomulla", "Aluthgama", "Ambagasdowa", "Ambalangoda", "Ambalanthota", "Ambanpola", "Ampara", "Anamaduwa", "Angulana", "Angunakolapelessa", "Anguruwathota", "Ankumbura", "Anuradhapura", "Arachchikattuwa", "Aralaganwila", "Aranayake", "Arawa", "Arepola", "Aththanagalla", "Athurugiriya", "Avissawella", "Ayagama", "Aythamale", "Badalgama", "Badalkumbura", "Baddegama", "Badulla", "Baduraliya", "Bakamuna", "Bakkiella", "Balangoda", "Ballaketuwa", "Bambalapitiya", "Bandaraduwa", "Bandaragama", "Bandarawela", "Bangama", "Batapola", "Batticaloa", "Beliatta", "Bemmulla", "Bentota", "Beruwala", "Bibila", "Bingiriya", "Biyagama", "Blumendal", "Bogahakumbura", "Bogamuwa", "Bogaswewa", "Bogawanthalawa", "Bokkawala", "Boralesgamuwa", "Borella", "Boyawalana", "Bulathkohupitiya", "Bulathsinhala", "Buttala", "Central Camp", "Chawakachcheri", "Chawalakade", "Cheddikulam", "Chilaw", "China bay", "Chunnakam", "Cinnamon Garden", "Dam Street", "Damana", "Dambagalla", "Dambulla", "Dankotuwa", "Danowita", "Davulagala", "Dayagama", "Dedigama", "Dehiattakandiya", "Dehiowita", "Dehiwala", "Deiyandara", "Delft", "Delvita", "Delwala", "Dematagoda", "Deniyaya", "Deraniyagala", "Dewalegama", "Dharmapuram", "Dikwella", "Dimbula", "Diulwewa", "Divulapelessa", "Divulapitiya", "Diyabeduma", "Diyatalawa", "Dodangoda", "Dombaghawela", "Dompe", "Doratiyawa", "Dummalasooriya", "Dungalpitiya", "Echchalampaththu", "Echchankulam", "Egoda Uyana", "Eheliyagoda", "Ehetuwewa", "Elapatha", "Elayapattuwa", "Ella", "Elpitiya", "Embilipitiya", "Endana", "Enderamulla", "Epologama", "Eppawala", "Eragama", "Eravur", "Etampitiya", "Etaweeragollewa", "Ethgala", "Ethimale", "Foreshore", "Fort", "Galadivulwewa", "Galagedara", "Galaha", "Galapitamada", "Galauda", "Galenbindunuwewa", "Galewela", "Galgamuwa", "Galkiriyagama", "Galle", "Galle Harbour", "Galnewa", "Gampaha", "Gampola", "Gandara", "Ganemulla", "Ginigathhena", "Girandurukotte", "Giranegama", "Giribawa", "Girilla", "Giriulla", "Godakawela", "Gokarella", "Gomarankadawala", "Gonaganara", "Gonapinuwala", "Gothatuwa", "Govindupura", "Grandpass", "Habaraduwa", "Habarana", "Hadungamuwa", "Hakmana", "Haldummulla", "Hali Ela", "Hambanthota", "Hambantota Habour", "Hambegamuwa", "Hanguranketha", "Hanwella", "Haputale", "Harbor", "Hasalaka", "Hatharaliyadda", "Hathareskotuwa", "Hatton", "Hemmathagama", "Hettipola", "Hidogama", "Highforest", "Hikkaduwa", "Hingurakgoda", "Hingurukaduwa", "Hiniduma", "Hirana", "Hoarana", "Homagama", "Horowpathana", "Hungama", "Hurigaswewa", "Iguruwatta", "Illavaly", "Iluppukadawei", "Imaduwa", "Inginiyagala", "Ingiriya", "Inguruwatta", "Iratperiyakulam", "Iththepana", "Iyankankulam", "Ja Ela", "Jaffna", "Kadawatha", "Kadugannawa", "Kaduwela", "Kahatagasdigiliya", "Kahataruppa", "Kahathuduwa", "Kahawatta", "Kalawana", "Kalawanchikudy", "Kalkudha", "Kallanchiya", "Kalmunai", "Kalpitiya", "Kalthota", "Kalutara North", "Kalutara South", "Kamburupitiya", "Kanagarayankulam", "Kananke", "Kandana", "Kandanegedara", "Kandapola", "Kandegedara", "Kandeketiya", "Kandenuwara", "Kandy", "Kankasanthurai", "Kantale", "Kapugollawewa", "Karadiyanaru", "Karadugala", "Karandeniya", "Karthivu", "Karuwalagaswewa", "Katana", "Katharagama", "Kattankudy", "Katugastota", "Katunayake", "Katunayake Air Port", "Katupotha", "Katuwana", "Kawarakkulama", "Kayts", "Kebithigollewa", "Keerthibandarapura", "Kegalle", "Kekirawa", "Kelaniya", "Keppetipola", "Keragala", "Kesbewa", "Keselwatta", "Kilinochchi", "kinniya", "Kiribathgoda", "Kiriella", "Kirinda", "Kirindiwela", "Kirulapone", "Kithulgala", "Kobeigane", "Kochchikade", "Kodikamam", "Kohuwala", "Kokawewa", "Kokilai", "Kokkadicholai", "Kokuvil", "Kollupitiya", "Kolonna", "Kopai", "Kosgama", "Kosgoda", "Koslanda", "Kosmodara", "Koswatta", "Kotadeniyawa", "Kotahena", "Kotawehera", "Kotawila", "Kothmale", "Kottawa", "Kuchchuweli", "Kudaoya", "Kuliyapitiya", "Kumbukgete", "Kurunegala", "Kuruwita", "Kuttigala", "Laggala", "Lindula", "Liyangahawela", "Lunugala", "Lunugamwehera", "Madampe", "Madatugama", "Madolsima", "Madu", "Maduragoda", "Madurankuliya", "Mahabage", "Mahakalugolla", "Mahakumbukkadawala", "Mahaoya", "Maharagama", "Mahawela", "Mahawilachchiya", "Mahiyanganaya", "Maho", "Makulugaswewa", "Malabe", "Maligawatta", "Malimbada", "Mallawi", "Malwathuhiripitiya", "Mamaduwa", "Manampitiya", "Mandaramnuwara", "Mangalagama", "Manipai", "Mankulam", "Mannar", "Maradana", "Maradankadawala", "Marawila", "Maruthankerny", "Maskeliya", "Matale", "Matara", "Mathugama", "Mathurata", "Mattakkuliya", "Mattala", "Mattegoda", "Mawanella", "Mawarala", "Mawathagama", "Medagama", "Medawachchiya", "Medirigiriya", "Meegahatenna", "Meegahawatta", "Meegalewa", "Meegaswewa", "Meegoda", "Meetiyagoda", "Melsiripura", "Menikhinna", "Middeniya", "Midigama", "Mihijaya Sewana", "Mihinthale", "Millaniya", "Minneriya", "Minuwangoda", "Mirigama", "Mirihana", "Modara", "Mohoththawa", "Monaragala", "Moragahahena", "Moragoda", "Moragollagama", "Moratumulla", "Moratuwa", "Morawaka", "Morawewa", "Moronthuduwa", "Mt Lavinia", "Mulankavil", "Mulathivu", "Mulleriyawa", "Mulliyaweli", "Mundal", "Murunkan", "Muttur", "Nachchikuda", "Nagoda", "Nagollagama", "Nalla", "Nallatanniya", "Namunukula", "Nanneriya", "Nanuoya", "Narahenpitiya", "Narammala", "Nattankandal", "Naula", "Nawagamuwa", "Nawagattegama", "Nawakurunduwatte", "Nawalapitiya", "Nedunkerni", "Negombo", "Nelliaddy", "Nelukkulama", "Neluwa", "Nikaweratiya", "Nillawelly", "Nindavur", "Nittambuwa", "Nivithigala", "Nochchiyagama", "Nooriya", "Norochchole", "Nortern Bridge", "Norwood", "Nungamuwa", "Nuwara Eliya", "Oddusudan", "Okewela", "Okkampitiya", "Omantha", "Opanayaka", "Opatha", "Oyamaduwa", "Padaviya", "Padiyathalawa", "Padukka", "Palali", "Palei", "Pallama", "Pallekele", "Pallewela", "Pamunugama", "Panadura", "Panadura (Keselwatta)", "Panama", "Panamura", "Pannala", "Pansiyagama", "Panvila", "Parasangaswawa", "Parayanakulam", "Passara", "Pattiyapola", "Payagala", "Peliyagoda", "Pelmadulla", "Peradeniya", "Perattasi", "Periya Nilaweli", "Pesalai", "Pettah", "Pihibiyagollawa", "Piliyandala", "Pindeniya", "Pinnawala", "Pinwatta", "Pitabeddara", "Pitigala", "Poddala", "Point Pedro", "Polgahawela", "Polonnaruwa", "Polpithigama", "Polpitiya", "Poonarine", "Poonewa", "Poththapitiya", "Pothuhera", "Pothupitiya", "Pothuwil", "Priyankaragama", "Pudukuduiruppu", "Pugoda", "Puhuldivulwewa", "Pujapitiya", "Pulasthipura", "Puleliya", "Puliyankulam", "Pulmudai", "Pundaluoya", "Pupuressa", "Purasankulam", "Pussellawa", "Puttlam", "Raddolugama", "Ragala", "Ragama", "Rajanganaya", "Rakwana", "Ramanadapuram", "Rambukkana", "Rangala", "Rasnayakapura", "Rathgama", "Rathnapura", "Rattota", "Rideemaliyadda", "Ridigama", "Rotumba", "Ruwanwella", "Sahaspura", "Saindramardu", "Saliyawewa", "Samanalawewa", "Samanthurai", "Sampoor", "Sandiweli", "Sapugaskanda", "Seeduwa", "Serunuwara", "Sewanagala", "Sigiriya", "Silawathura", "Siripagama", "Siripura (Polonnaruwa)", "Sithambarapuram", "Siwalakulama", "Siyambalanduwa", "Slave Island", "Sooriyakanda", "Sooriyawewa", "Sri Dhaladamaligawa", "Sripura", "Suriyapura", "Talai Mannar", "Tangalle", "Tantirimale", "Thalamalgama", "Thalangama", "Thalathuoya", "Thalawa", "Thalawakelle", "Thambalagamuwa", "Thambuttagama", "Thanamalwila", "Thebuwana", "Theldeniya", "Thelikada", "Thelippalai", "Theripeha", "Thihagoda", "Thiniyawala", "Thirappane", "Thirukkowil", "Thissamaharamaya", "Thoduwawa", "Thungalpitiya", "Trinco Harbour", "Trincomalee", "Udamaluwa", "Udappuwa", "Udasirigama", "Udawalawa", "Ududumbara", "Udugama", "Udupussellawa", "Uhana", "Ulukkulama", "Uppuweli", "Uragasmanhandiya", "Urubokka", "Uva Paranagama", "Uyilankulama", "Valachchenai", "Vankalai", "Vavunathivu", "Vavuniya", "Vellavely", "Velvetithurai", "Veyangoda", "Wadduwa", "Wadukkotai", "Wahalkada", "Wakarai", "Walapone", "Walasmulla", "Wan Ela", "Wanathawilluwa", "Wanduramba", "Warakagoda", "Warakapola", "Wariyapola", "Watawala", "Wattagema", "Wattala", "Weeraketiya", "Weerambugedara", "Weerangula", "Weerawila", "Welagedara", "Welamboda", "Welgepola", "Weli Oya", "Weligama", "Welikada", "Welikanda", "Welimada", "Welipenna", "Welipennagahamulla", "Weliweriya", "Wellampitiya", "Wellawa", "Wellawatta", "Wellawaya", "Wennappuwa", "Wewelwatta", "Wilgamuwa", "Wolfendal", "Yakkala", "Yakkalamulla", "Yatawatta", "Yatiyanthota"], "diallingCode": ["Please choose", "Afghanistan (+93)", "Albania (+355)", "Algeria (+213)", "American Samoa (+1-684)", "Andorra (+376)", "Angola (+244)", "Anguilla (+1-264)", "Antarctica (+672)", "Antigua (+1-268)", "Argentina (+54)", "Armenia (+374)", "Aruba (+297)", "Ascension (+247)", "Australia (+61)", "Australian External Territories (+672)", "Austria (+43)", "Azerbaijan (+994)", "Bahamas (+1-242)", "Bahrain (+973)", "Bangladesh (+880)", "Barbados (+1-246)", "Barbuda (+1-268)", "Belarus (+375)", "Belgium (+32)", "Belize (+501)", "Benin (+229)", "Bermuda (+1-441)", "Bhutan (+975)", "Bolivia (+591)", "Bosnia & Herzegovina (+387)", "Botswana (+267)", "Brazil (+55)", "British Virgin Islands (+1-284)", "Brunei Darussalam (+673)", "Bulgaria (+359)", "Burkina Faso (+226)", "Burundi (+257)", "Cambodia (+855)", "Cameroon (+237)", "Canada (+1)", "Cape Verde Islands (+238)", "Cayman Islands (+1-345)", "Central African Republic (+236)", "Chad (+235)", "Chile (+56)", "China (PRC) (+86)", "Christmas Island (+61-8)", "Cocos-Keeling Islands (+61)", "Colombia (+57)", "Comoros (+269)", "Congo (+242)", "Congo, Dem. Rep. of (former Zaire) (+243)", "Cook Islands (+682)", "Costa Rica (+506)", "Cote d'Ivoire (Ivory Coast) (+225)", "Croatia (+385)", "Cuba (+53)", "Curacao (+599)", "Cyprus (+357)", "Czech Republic (+420)", "Denmark (+45)", "Diego Garcia (+246)", "Djibouti (+253)", "Dominica (+1-767)", "Dominican Republic (+1-809)", "East Timor (+670)", "Ecuador (+593)", "Egypt (+20)", "El Salvador (+503)", "Equatorial Guinea (+240)", "Eritrea (+291)", "Estonia (+372)", "Ethiopia (+251)", "Falkland Islands (Malvinas) (+500)", "Faroe Islands (+298)", "Fiji Islands (+679)", "Finland (+358)", "France (+33)", "French Antilles (+596)", "French Guiana (+594)", "French Polynesia (+689)", "Gabonese Republic (+241)", "Gambia (+220)", "Georgia (+995)", "Germany (+49)", "Ghana (+233)", "Gibraltar (+350)", "Greece (+30)", "Greenland (+299)", "Grenada (+1-473)", "Guadeloupe (+590)", "Guam (+1-671)", "Guantanamo Bay (+5399)", "Guatemala (+502)", "Guinea (+224)", "Guinea-Bissau (+245)", "Guyana (+592)", "Haiti (+509)", "Honduras (+504)", "Hong Kong (+852)", "Hungary (+36)", "Iceland (+354)", "India (+91)", "Indonesia (+62)", "Iran (+98)", "Iraq (+964)", "Ireland (+353)", "Israel (+972)", "Italy (+39)", "Jamaica (+1-876)", "Japan (+81)", "Jordan (+962)", "Kazakhstan (+7)", "Kenya (+254)", "Kiribati (+686)", "Korea (North) (+850)", "Korea (South) (+82)", "Kosovo (+383)", "Kuwait (+965)", "Kyrgyz Republic (+996)", "Laos (+856)", "Latvia (+371)", "Lebanon (+961)", "Lesotho (+266)", "Liberia (+231)", "Libya (+218)", "Liechtenstein (+423)", "Lithuania (+370)", "Luxembourg (+352)", "Macao (+853)", "Macedonia (Former Yugoslav Rep of.) (+389)", "Madagascar (+261)", "Malawi (+265)", "Malaysia (+60)", "Maldives (+960)", "Mali Republic (+223)", "Malta (+356)", "Mauritania (+222)", "Mauritius (+230)", "Mexico (+52)", "Moldova (+373)", "Monaco (+377)", "Mongolia (+976)", "Montenegro (+382)", "Montserrat (+1-664)", "Morocco (+212)", "Mozambique (+258)", "Myanmar (+95)", "Namibia (+264)", "Nauru (+674)", "Nepal (+977)", "Netherlands (+31)", "Netherlands Antilles (+599)", "New Caledonia (+687)", "New Zealand (+64)", "Nicaragua (+505)", "Niger (+227)", "Nigeria (+234)", "Niue (+683)", "Norfolk Island (+672)", "Northern Marianas Islands (+1-670)", "Norway (+47)", "Oman (+968)", "Pakistan (+92)", "Palau (+680)", "Palestinian Settlements (+970)", "Panama (+507)", "Papua New Guinea (+675)", "Paraguay (+595)", "Peru (+51)", "Philippines (+63)", "Poland (+48)", "Portugal (+351)", "Puerto Rico (+1-787)", "Qatar (+974)", "Reunion Island (+262)", "Romania (+40)", "Russia (+7)", "Rwandese Republic (+250)", "Samoa (+685)", "San Marino (+378)", "Sao Tome and Principe (+239)", "Saudi Arabia (+966)", "Senegal (+221)", "Serbia (+381)", "Seychelles Republic (+248)", "Sierra Leone (+232)", "Singapore (+65)", "Slovak Republic (+421)", "Slovenia (+386)", "Solomon Islands (+677)", "Somali Democratic Republic (+252)", "South Africa (+27)", "Spain (+34)", "Sri Lanka (+94)", "St. Helena (+290)", "St. Kitts/Nevis (+1-869)", "St. Lucia (+1-758)", "St. Pierre & Miquelon (+508)", "St. Vincent & Grenadines (+1-784)", "Sudan (+249)", "Suriname (+597)", "Swaziland (+268)", "Sweden (+46)", "Switzerland (+41)", "Syria (+963)", "Taiwan (+886)", "Tajikistan (+992)", "Tanzania (+255)", "Thailand (+66)", "Togolese Republic (+228)", "Tokelau (+690)", "Tonga Islands (+676)", "Trinidad & Tobago (+1-868)", "Tunisia (+216)", "Turkey (+90)", "Turkmenistan (+993)", "Turks and Caicos Islands (+1-649)", "Tuvalu (+688)", "Uganda (+256)", "Ukraine (+380)", "United Arab Emirates (+971)", "United Kingdom (+44)", "United States of America (+1)", "Uruguay (+598)", "US Virgin Islands (+1-340)", "Uzbekistan (+998)", "Vanuatu (+678)", "Vatican City (+379)", "Venezuela (+58)", "Vietnam (+84)", "Wake Island (+808)", "Wallis and Futuna Islands (+681)", "Yemen (+967)", "Zambia (+260)", "Zimbabwe (+263)"], "postalCountry": ["Please choose", "Afghanistan", "Albania", "Algeria", "American Samoa", "Andorra", "Angola", "Anguilla", "Antarctica", "Antigua", "Argentina", "Armenia", "Aruba", "Ascension", "Australia", "Australian External Territories", "Austria", "Azerbaijan", "Bahamas", "Bahrain", "Bangladesh", "Barbados", "Barbuda", "Belarus", "Belgium", "Belize", "Benin", "Bermuda", "Bhutan", "Bolivia", "Bosnia & Herzegovina", "Botswana", "Brazil", "British Virgin Islands", "Brunei Darussalam", "Bulgaria", "Burkina Faso", "Burundi", "Cambodia", "Cameroon", "Canada", "Cape Verde Islands", "Cayman Islands", "Central African Republic", "Chad", "Chile", "China (PRC)", "Christmas Island", "Cocos-Keeling Islands", "Colombia", "Comoros", "Congo", "Congo, Dem. Rep. of (former Zaire)", "Cook Islands", "Costa Rica", "Cote d'Ivoire (Ivory Coast)", "Croatia", "Cuba", "Curacao", "Cyprus", "Czech Republic", "Denmark", "Diego Garcia", "Djibouti", "Dominica", "Dominican Republic", "East Timor", "Ecuador", "Egypt", "El Salvador", "Equatorial Guinea", "Eritrea", "Estonia", "Ethiopia", "Falkland Islands (Malvinas)", "Faroe Islands", "Fiji Islands", "Finland", "France", "French Antilles", "French Guiana", "French Polynesia", "Gabonese Republic", "Gambia", "Georgia", "Germany", "Ghana", "Gibraltar", "Greece", "Greenland", "Grenada", "Guadeloupe", "Guam", "Guantanamo Bay", "Guatemala", "Guinea", "Guinea-Bissau", "Guyana", "Haiti", "Honduras", "Hong Kong", "Hungary", "Iceland", "India", "Indonesia", "Iran", "Iraq", "Ireland", "Israel", "Italy", "Jamaica", "Japan", "Jordan", "Kazakhstan", "Kenya", "Kiribati", "Korea (North)", "Korea (South)", "Kosovo", "Kuwait", "Kyrgyz Republic", "Laos", "Latvia", "Lebanon", "Lesotho", "Liberia", "Libya", "Liechtenstein", "Lithuania", "Luxembourg", "Macao", "Macedonia (Former Yugoslav Rep of.)", "Madagascar", "Malawi", "Malaysia", "Maldives", "Mali Republic", "Malta", "Mauritania", "Mauritius", "Mexico", "Moldova", "Monaco", "Mongolia", "Montenegro", "Montserrat", "Morocco", "Mozambique", "Myanmar", "Namibia", "Nauru", "Nepal", "Netherlands", "Netherlands Antilles", "New Caledonia", "New Zealand", "Nicaragua", "Niger", "Nigeria", "Niue", "Norfolk Island", "Northern Marianas Islands", "Norway", "Oman", "Pakistan", "Palau", "Palestinian Settlements", "Panama", "Papua New Guinea", "Paraguay", "Peru", "Philippines", "Poland", "Portugal", "Puerto Rico", "Qatar", "Reunion Island", "Romania", "Russia", "Rwandese Republic", "Samoa", "San Marino", "Sao Tome and Principe", "Saudi Arabia", "Senegal", "Serbia", "Seychelles Republic", "Sierra Leone", "Singapore", "Slovak Republic", "Slovenia", "Solomon Islands", "Somali Democratic Republic", "South Africa", "Spain", "Sri Lanka", "St. Helena", "St. Kitts/Nevis", "St. Lucia", "St. Pierre & Miquelon", "St. Vincent & Grenadines", "Sudan", "Suriname", "Swaziland", "Sweden", "Switzerland", "Syria", "Taiwan", "Tajikistan", "Tanzania", "Thailand", "Togolese Republic", "Tokelau", "Tonga Islands", "Trinidad & Tobago", "Tunisia", "Turkey", "Turkmenistan", "Turks and Caicos Islands", "Tuvalu", "Uganda", "Ukraine", "United Arab Emirates", "United Kingdom", "United States of America", "Uruguay", "US Virgin Islands", "Uzbekistan", "Vanuatu", "Vatican City", "Venezuela", "Vietnam", "Wake Island", "Wallis and Futuna Islands", "Yemen", "Zambia", "Zimbabwe"]};
+
+    const MAX_ADDRESSES = 5;
+    let residenceCount = 0;
+
+    // ===== Helpers =====
+    function populateSelect(selectEl, options, defaultVal) {
+      selectEl.innerHTML = '';
+      const frag = document.createDocumentFragment();
+      options.forEach(opt => {
+        const el = document.createElement('option');
+        el.value = opt;
+        el.textContent = opt;
+        frag.appendChild(el);
+      });
+      selectEl.appendChild(frag);
+      if (defaultVal && options.includes(defaultVal)) {
+        selectEl.value = defaultVal;
+      } else {
+        selectEl.selectedIndex = 0;
+      }
+    }
+
+    function formatMMDDYYYY(isoDate) {
+      if (!isoDate) return '';
+      const parts = isoDate.split('-');
+      if (parts.length !== 3) return isoDate;
+      return `${parts[1]}/${parts[2]}/${parts[0]}`;
+    }
+
+    function calculateAge(isoDate) {
+      if (!isoDate) return null;
+      const parts = isoDate.split('-').map(Number);
+      if (parts.length !== 3) return null;
+      const today = new Date();
+      let age = today.getFullYear() - parts[0];
+      const m = (today.getMonth() + 1) - parts[1];
+      if (m < 0 || (m === 0 && today.getDate() < parts[2])) {
+        age--;
+      }
+      return age >= 0 && age < 140 ? age : null;
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(toast._timer);
+      toast._timer = setTimeout(() => toast.classList.remove('show'), 1700);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function getSelectDisplay(id) {
+      const el = document.getElementById(id);
+      if (!el) return '';
+      const val = el.value;
+      return (!val || val === 'Please choose') ? '' : val;
+    }
+
+    function getRadioValue(name) {
+      const checked = document.querySelector(`input[name="${name}"]:checked`);
+      return checked ? checked.value : '';
+    }
+
+    // ===== Clipboard Copy (works reliably on local file:// too) =====
+    async function copyFieldText(fieldId, btn) {
+      const input = document.getElementById(fieldId);
+      if (!input) return;
+      const text = input.value;
+      if (!text.trim()) {
+        btn.classList.add('empty-flash');
+        btn.textContent = 'Empty';
+        showToast('Field is empty — nothing to copy.');
+        setTimeout(() => {
+          btn.classList.remove('empty-flash');
+          btn.textContent = btn.dataset.copied === '1' ? 'Copied ✓' : 'Copy';
+        }, 900);
+        return;
+      }
+
+      let copiedOk = false;
+      if (navigator.clipboard && window.isSecureContext) {
+        try {
+          await navigator.clipboard.writeText(text);
+          copiedOk = true;
+        } catch (e) {
+          copiedOk = false;
+        }
+      }
+
+      if (!copiedOk) {
+        const helper = document.createElement('textarea');
+        helper.value = text;
+        helper.style.position = 'fixed';
+        helper.style.left = '-9999px';
+        helper.style.top = '0';
+        document.body.appendChild(helper);
+        helper.focus();
+        helper.select();
+        try {
+          copiedOk = document.execCommand('copy');
+        } catch (e) {
+          copiedOk = false;
+        }
+        document.body.removeChild(helper);
+      }
+
+      if (copiedOk) {
+        btn.classList.add('copied');
+        btn.dataset.copied = '1';
+        btn.textContent = 'Copied ✓';
+        showToast('Copied to clipboard');
+      } else {
+        showToast('Copy failed — please select and press Ctrl+C');
+      }
+    }
+
+    function bindCopyDelegation() {
+      document.addEventListener('click', (e) => {
+        const btn = e.target.closest('.copy-btn');
+        if (!btn) return;
+        const targetId = btn.getAttribute('data-copy');
+        copyFieldText(targetId, btn);
+      });
+
+      // If user edits a field after copying, reset its green Copy badge so they know to re-copy
+      document.addEventListener('input', (e) => {
+        const el = e.target;
+        if (!el.id) return;
+        const btn = document.querySelector(`.copy-btn[data-copy="${el.id}"]`);
+        if (btn && btn.dataset.copied === '1') {
+          btn.classList.remove('copied');
+          btn.dataset.copied = '0';
+          btn.textContent = 'Copy';
+        }
+      });
+    }
+
+    // ===== Date Badges & Validations =====
+    function updateDateBadge(inputId, badgeId) {
+      const input = document.getElementById(inputId);
+      const badge = document.getElementById(badgeId);
+      if (!input || !badge) return;
+      const formatted = formatMMDDYYYY(input.value);
+      if (formatted) {
+        badge.textContent = `Portal format (MM/DD/YYYY): ${formatted}`;
+        badge.classList.add('visible');
+      } else {
+        badge.textContent = '';
+        badge.classList.remove('visible');
+      }
+    }
+
+    function updateDob() {
+      updateDateBadge('dob', 'dobBadge');
+      const ageBadge = document.getElementById('ageBadge');
+      const age = calculateAge(document.getElementById('dob').value);
+      if (age !== null) {
+        ageBadge.textContent = `Age: ${age}`;
+        ageBadge.classList.add('visible');
+      } else {
+        ageBadge.textContent = '';
+        ageBadge.classList.remove('visible');
+      }
+    }
+
+    function validateNIC() {
+      const val = document.getElementById('nicNumber').value.trim();
+      const msg = document.getElementById('nicValidation');
+      if (!val) {
+        msg.className = 'validation-msg';
+        msg.textContent = '';
+        return;
+      }
+      const oldNic = /^[0-9]{9}[vVxX]$/;
+      const newNic = /^[0-9]{12}$/;
+      if (oldNic.test(val) || newNic.test(val)) {
+        msg.className = 'validation-msg ok';
+        msg.textContent = '✓ Valid Sri Lankan NIC format';
+      } else {
+        msg.className = 'validation-msg err';
+        msg.textContent = '⚠ Check NIC format: 9 digits + V/X (e.g. 940213126V) or 12 digits (e.g. 199402103126)';
+      }
+    }
+
+    function updateCertNameHint() {
+      const val = document.getElementById('certName').value;
+      const hint = document.getElementById('certNameHint');
+      if (val === 'NIC') {
+        hint.textContent = 'The name and NIC number entered above will be printed on the certificate.';
+      } else if (val === 'PASSPORT') {
+        hint.textContent = 'The name and Passport number entered above will be printed on the certificate.';
+      } else {
+        hint.textContent = 'Choose whether the NIC or Passport name and number will be printed on the certificate.';
+      }
+    }
+
+    function updateCitizenshipFieldState() {
+      const nat = document.getElementById('nationality').value;
+      const dateEl = document.getElementById('citizenshipDate');
+      const citizenRadios = document.querySelectorAll('input[name="wasCitizen"]');
+      if (nat === 'Sri Lankan') {
+        dateEl.disabled = true;
+        dateEl.value = '';
+        updateDateBadge('citizenshipDate', 'citizenshipDateBadge');
+        document.querySelector('input[name="wasCitizen"][value="Yes"]').checked = true;
+        citizenRadios.forEach(r => r.disabled = true);
+      } else {
+        dateEl.disabled = false;
+        citizenRadios.forEach(r => r.disabled = false);
+      }
+    }
+
+    // ===== Dynamic Residence Addresses (1 to 5) =====
+    function renumberResidenceBlocks() {
+      const container = document.getElementById('residenceContainer');
+      const blocks = container.querySelectorAll('.address-block');
+      blocks.forEach((block, idx) => {
+        const num = idx + 1;
+        block.querySelector('.address-block-title').textContent = `Address ${num} (ලිපිනය ${num})`;
+        const removeBtn = block.querySelector('.btn-remove-addr');
+        if (removeBtn) {
+          removeBtn.style.display = blocks.length > 1 ? 'inline-block' : 'none';
+        }
+      });
+      const addBtn = document.getElementById('btnAddAddress');
+      addBtn.disabled = blocks.length >= MAX_ADDRESSES;
+      addBtn.textContent = blocks.length >= MAX_ADDRESSES
+        ? 'Maximum 5 addresses reached (උපරිම ලිපින 5 සම්පූර්ණයි)'
+        : `+ Add another address (${blocks.length}/${MAX_ADDRESSES}) — තවත් ලිපිනයක් එක් කරන්න`;
+    }
+
+    function addResidenceBlock() {
+      const container = document.getElementById('residenceContainer');
+      if (container.querySelectorAll('.address-block').length >= MAX_ADDRESSES) return;
+
+      residenceCount++;
+      const uid = residenceCount;
+      const block = document.createElement('div');
+      block.className = 'address-block';
+      block.dataset.uid = uid;
+
+      block.innerHTML = `
+        <div class="address-block-header">
+          <span class="address-block-title">Address</span>
+          <button type="button" class="btn-remove-addr">Remove</button>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="resAddr_${uid}">
+            Address<span class="req">*</span>
+            <span class="label-si">පදිංචි ලිපිනය</span>
+          </label>
+          <div class="input-row">
+            <textarea id="resAddr_${uid}" class="res-addr" placeholder="Enter residential address in Sri Lanka"></textarea>
+            <button type="button" class="copy-btn" data-copy="resAddr_${uid}">Copy</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="resStation_${uid}">
+            Police station<span class="req">*</span>
+            <span class="label-si">පොලිස් ස්ථානය</span>
+          </label>
+          <select id="resStation_${uid}" class="res-station"></select>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label class="field-label" for="resFrom_${uid}">
+              Lived there from<span class="req">*</span>
+              <span class="label-si">පදිංචිව සිටි ආරම්භක දිනය</span>
+            </label>
+            <div class="date-row">
+              <input type="date" id="resFrom_${uid}" class="res-from" />
+              <span class="date-badge" id="resFromBadge_${uid}"></span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="resUntil_${uid}">
+              Lived there until<span class="req">*</span>
+              <span class="label-si">පදිංචිව සිටි අවසාන දිනය</span>
+            </label>
+            <div class="date-row">
+              <input type="date" id="resUntil_${uid}" class="res-until" />
+              <span class="date-badge" id="resUntilBadge_${uid}"></span>
+            </div>
+          </div>
+        </div>
+      `;
+
+      container.appendChild(block);
+
+      populateSelect(block.querySelector('.res-station'), DROPDOWNS.policeStation);
+
+      block.querySelector('.res-from').addEventListener('change', () => {
+        updateDateBadge(`resFrom_${uid}`, `resFromBadge_${uid}`);
+      });
+      block.querySelector('.res-until').addEventListener('change', () => {
+        updateDateBadge(`resUntil_${uid}`, `resUntilBadge_${uid}`);
+      });
+
+      block.querySelector('.btn-remove-addr').addEventListener('click', () => {
+        block.remove();
+        renumberResidenceBlocks();
+      });
+
+      renumberResidenceBlocks();
+    }
+
+    // ===== Document Checklist Visual Toggle =====
+    function bindChecklistStyling() {
+      document.querySelectorAll('.doc-item input[type="checkbox"]').forEach(cb => {
+        const update = () => cb.closest('.doc-item').classList.toggle('checked', cb.checked);
+        cb.addEventListener('change', update);
+        update();
+      });
+    }
+
+    // ===== Printout Builder =====
+    function valOrDash(val) {
+      const trimmed = (val || '').trim();
+      return trimmed ? escapeHtml(trimmed) : '<span class="p-empty">—</span>';
+    }
+
+    function row(en, si, valueHtml) {
+      return `
+        <tr>
+          <th>${escapeHtml(en)}<span class="p-si">${escapeHtml(si)}</span></th>
+          <td>${valueHtml}</td>
+        </tr>
+      `;
+    }
+
+    function buildPrintView() {
+      const now = new Date();
+      const printedOn = `${String(now.getMonth() + 1).padStart(2, '0')}/${String(now.getDate()).padStart(2, '0')}/${now.getFullYear()}`;
+
+      const dobIso = document.getElementById('dob').value;
+      const age = calculateAge(dobIso);
+      const dobDisplay = dobIso
+        ? `${formatMMDDYYYY(dobIso)}${age !== null ? `  (Age / වයස: ${age})` : ''}`
+        : '';
+
+      const passportIssueDisplay = formatMMDDYYYY(document.getElementById('passportIssueDate').value);
+      const citizenshipDisplay = formatMMDDYYYY(document.getElementById('citizenshipDate').value);
+
+      // Build residences rows
+      const resBlocks = document.querySelectorAll('#residenceContainer .address-block');
+      let resRowsHtml = '';
+      resBlocks.forEach((block, idx) => {
+        const num = idx + 1;
+        const addr = block.querySelector('.res-addr').value;
+        const stVal = block.querySelector('.res-station').value;
+        const station = (!stVal || stVal === 'Please choose') ? '' : stVal;
+        const fromStr = formatMMDDYYYY(block.querySelector('.res-from').value);
+        const untilStr = formatMMDDYYYY(block.querySelector('.res-until').value);
+
+        resRowsHtml += `
+          <tr>
+            <td colspan="2" class="p-subhead">Residence Address ${num} / පදිංචි ලිපිනය ${num}</td>
+          </tr>
+          ${row('Address', 'ලිපිනය', valOrDash(addr))}
+          ${row('Police station', 'පොලිස් ස්ථානය', valOrDash(station))}
+          ${row('Lived there from (MM/DD/YYYY)', 'පදිංචිව සිටි ආරම්භක දිනය', valOrDash(fromStr))}
+          ${row('Lived there until (MM/DD/YYYY)', 'පදිංචිව සිටි අවසාන දිනය', valOrDash(untilStr))}
+        `;
+      });
+
+      const docItemHtml = (id, en, si) => {
+        const checked = document.getElementById(id).checked;
+        const mark = checked ? '☑ Ready (සූදානම්)' : '☐ Pending (සූදානම් නැත)';
+        return `<td><strong>${escapeHtml(en)}</strong><span class="p-si">${escapeHtml(si)}</span><div style="margin-top:2px;">${mark}</div></td>`;
+      };
+
+      const html = `
+        <div class="p-brand-top">
+          <span class="p-brand-top-highlight">ඇල්පිටිය භාෂා පරිවර්තන සේවය</span>
+          <span>ELPITIYA SWORN TRANSLATOR</span>
+        </div>
+
+        <div class="p-header">
+          <div>
+            <h1 class="p-title">Police Clearance Application — Client Verification Sheet</h1>
+            <div class="p-title-si">පොලිස් නිෂ්කාශන සහතික අයදුම්පත — තොරතුරු පරීක්ෂා කිරීමේ පත්‍රිකාව</div>
+          </div>
+          <div class="p-meta">
+            Date / දිනය (MM/DD/YYYY): <strong>${printedOn}</strong><br />
+            Please verify all spellings &amp; numbers carefully
+          </div>
+        </div>
+
+        <div class="p-date-notice">
+          <strong>දිනයන් පිළිබඳ විශේෂ සැලකිය යුතුයි:</strong> මෙම පත්‍රිකාවේ සඳහන් සියලුම දිනයන් පොලිස් අයදුම්පතට අනුකූලව <strong>මාසය / දිනය / වර්ෂය (MM/DD/YYYY)</strong> පිළිවෙළට දක්වා ඇත. <em>(උදාහරණ: <strong>07/18/2022</strong> යනු <strong>2022 ජූලි 18</strong> වේ.)</em>
+        </div>
+
+        <div class="p-section">
+          <div class="p-section-title">1. About you / ඔබ පිළිබඳ විස්තර</div>
+          <table class="p-table">
+            ${row('Application type', 'අයදුම්පත් වර්ගය', valOrDash(getSelectDisplay('applicationType')))}
+            ${row('Passport number', 'විදේශ ගමන් බලපත්‍ර අංකය', valOrDash(document.getElementById('passportNumber').value))}
+            ${row('Full name as on your passport', 'විදේශ ගමන් බලපත්‍රයේ සඳහන් සම්පූර්ණ නම', valOrDash(document.getElementById('passportName').value))}
+            ${row('Passport issue date (MM/DD/YYYY)', 'විදේශ ගමන් බලපත්‍රය නිකුත් කළ දිනය', valOrDash(passportIssueDisplay))}
+            ${row('NIC number', 'ජාතික හැඳුනුම්පත් අංකය', valOrDash(document.getElementById('nicNumber').value))}
+            ${row('Full name as on your NIC', 'ජාතික හැඳුනුම්පතේ සඳහන් සම්පූර්ණ නම', valOrDash(document.getElementById('nicName').value))}
+            ${row('Date of birth (MM/DD/YYYY)', 'උපන් දිනය', valOrDash(dobDisplay))}
+            ${row('Sex', 'ස්ත්‍රී / පුරුෂ භාවය', valOrDash(getSelectDisplay('sex')))}
+            ${row('Name to be printed on certificate', 'සහතිකයේ මුද්‍රණය කළ යුතු නම', valOrDash(getSelectDisplay('certName')))}
+          </table>
+        </div>
+
+        <div class="p-section">
+          <div class="p-section-title">2. Your situation / ඔබගේ තත්ත්වය</div>
+          <table class="p-table">
+            ${row('Nationality', 'ජාතිකත්වය', valOrDash(getSelectDisplay('nationality')))}
+            ${row('Were you a citizen of Sri Lanka?', 'ඔබ ශ්‍රී ලංකාවේ පුරවැසියෙකු වූවාද?', valOrDash(getRadioValue('wasCitizen')))}
+            ${citizenshipDisplay ? row('Date citizenship was obtained (MM/DD/YYYY)', 'පුරවැසිභාවය ලබාගත් දිනය', valOrDash(citizenshipDisplay)) : ''}
+            ${row('Left Sri Lanka before age of 16?', 'වයස අවුරුදු 16ට පෙර ශ්‍රී ලංකාවෙන් පිටව ගියාද?', valOrDash(getRadioValue('leftBefore16')))}
+            ${row('Country applying for', 'ඔබ අයදුම් කරන රට', valOrDash(getSelectDisplay('applyingCountry')))}
+            ${row('Reference high commission / embassy / consulate', 'අදාළ මහ කොමසාරිස් / තානාපති කාර්යාලය', valOrDash(document.getElementById('refEmbassy').value))}
+            ${row('Embassy / High Commission Name (Addressee)', 'තානාපති / මහ කොමසාරිස් කාර්යාලයේ නම', valOrDash(document.getElementById('embassyName').value))}
+            ${row('Embassy / High Commission Address', 'තානාපති කාර්යාලයේ ලිපිනය', valOrDash(document.getElementById('embassyAddress').value))}
+            ${row('Marital status', 'විවාහක / අවිවාහක බව', valOrDash(getSelectDisplay('maritalStatus')))}
+            ${row('Occupation', 'රැකියාව', valOrDash(document.getElementById('occupation').value))}
+            ${row('Why do you need the certificate?', 'සහතිකය අවශ්‍ය වන හේතුව', valOrDash(getSelectDisplay('reason')))}
+          </table>
+        </div>
+
+        <div class="p-section-allow-break">
+          <div class="p-section-title">3. Where you have lived / ඔබ පදිංචිව සිටි ස්ථාන</div>
+          <table class="p-table">
+            ${row('Present Address in Sri Lanka', 'ශ්‍රී ලංකාවේ වර්තමාන ලිපිනය', valOrDash(document.getElementById('presentAddressSL').value))}
+            ${row('Present Address (Overseas)', 'විදේශීය වර්තමාන ලිපිනය', valOrDash(document.getElementById('presentAddressOverseas').value))}
+            ${resRowsHtml}
+          </table>
+        </div>
+
+        <div class="p-section">
+          <div class="p-section-title">4. Contact and delivery / සම්බන්ධතා සහ තැපැල් විස්තර</div>
+          <table class="p-table">
+            ${row('Email address', 'විද්‍යුත් තැපැල් ලිපිනය', valOrDash(document.getElementById('email').value))}
+            ${row('Country dialling code', 'රටේ දුරකථන කේතය', valOrDash(getSelectDisplay('diallingCode')))}
+            ${row('Mobile number', 'ජංගම දුරකථන අංකය', valOrDash(document.getElementById('mobileNumber').value))}
+            <tr>
+              <td colspan="2" class="p-subhead">Postal Delivery Address / සහතිකය තැපැල් කළ යුතු ලිපිනය</td>
+            </tr>
+            ${row('Address line 1', 'ලිපිනය පේළිය 1', valOrDash(document.getElementById('postAddr1').value))}
+            ${row('Address line 2', 'ලිපිනය පේළිය 2', valOrDash(document.getElementById('postAddr2').value))}
+            ${row('City', 'නගරය', valOrDash(document.getElementById('postCity').value))}
+            ${row('State or province', 'පළාත', valOrDash(document.getElementById('postProvince').value))}
+            ${row('Postal code', 'තැපැල් කේතය', valOrDash(document.getElementById('postCode').value))}
+            ${row('Country', 'රට', valOrDash(getSelectDisplay('postalCountry')))}
+            ${row('Referred by Bureau of Foreign Employment?', 'විදේශ සේවා නියුක්ති කාර්යාංශය මගින් යොමු කළාද?', valOrDash(getRadioValue('referredBFE')))}
+          </table>
+        </div>
+
+        <div class="p-section">
+          <div class="p-section-title">5. Documents Checklist / අවශ්‍ය ලේඛන පිරික්සුම් ලැයිස්තුව</div>
+          <table class="p-doc-grid">
+            <tr>
+              ${docItemHtml('docPassportPhoto', 'Passport — photograph page *', 'විදේශ ගමන් බලපත්‍රය — ඡායාරූප පිටුව')}
+              ${docItemHtml('docPassportBack', 'Passport — back page *', 'විදේශ ගමන් බලපත්‍රය — පිටුපස පිටුව')}
+            </tr>
+            <tr>
+              ${docItemHtml('docNicFront', 'NIC — front *', 'ජාතික හැඳුනුම්පත — ඉදිරිපස')}
+              ${docItemHtml('docNicBack', 'NIC — back *', 'ජාතික හැඳුනුම්පත — පිටුපස')}
+            </tr>
+            <tr>
+              ${docItemHtml('docBirthCert', 'Birth certificate (Optional)', 'උප්පැන්න සහතිකය')}
+              ${docItemHtml('docAffidavit', 'Affidavit (Optional)', 'දිවුරුම් ප්‍රකාශය')}
+            </tr>
+          </table>
+        </div>
+
+        <div class="p-footer">
+          <div class="p-footer-si">පොලිස් නිෂ්කාශන වාර්තාව කලබල නැතුව අවධානයෙන් සූදානම් කරගැනීම සඳහා <span class="p-brand-highlight">“ඇල්පිටිය භාෂා පරිවර්තන සේවය”</span> විසින් මෙම මෘදුකාංගය නිෂ්පාදනය කරන ලදී.</div>
+          <div class="p-footer-en">This verification sheet was produced using software developed by <strong style="font-size: 12px;">Elpitiya Sworn Translator</strong>.</div>
+        </div>
+      `;
+
+      document.getElementById('print-view').innerHTML = html;
+    }
+
+    // ===== Reset Functions =====
+    function resetCopyMarks() {
+      document.querySelectorAll('.copy-btn').forEach(btn => {
+        btn.classList.remove('copied', 'empty-flash');
+        btn.dataset.copied = '0';
+        btn.textContent = 'Copy';
+      });
+      showToast('Copy marks cleared');
+    }
+
+    function clearFormAll() {
+      if (!confirm('Clear all entered details and start a new application?\nසියලුම දත්ත මකා අලුත් අයදුම්පතක් ආරම්භ කරන්නද?')) {
+        return;
+      }
+      document.getElementById('clearanceForm').reset();
+
+      // Re-apply defaults for Sri Lankan applicant
+      document.querySelectorAll('select[data-default]').forEach(sel => {
+        sel.value = sel.getAttribute('data-default');
+      });
+      document.querySelector('input[name="wasCitizen"][value="Yes"]').checked = true;
+      document.querySelector('input[name="leftBefore16"][value="No"]').checked = true;
+      document.querySelector('input[name="referredBFE"][value="No"]').checked = true;
+
+      // Rebuild single clean residence block
+      document.getElementById('residenceContainer').innerHTML = '';
+      addResidenceBlock();
+
+      // Clear badges and validations
+      updateDateBadge('passportIssueDate', 'passportIssueDateBadge');
+      updateDob();
+      updateCitizenshipFieldState();
+      validateNIC();
+      updateCertNameHint();
+      resetCopyMarks();
+      document.querySelectorAll('.doc-item').forEach(el => el.classList.remove('checked'));
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      showToast('Form cleared for a new applicant');
+    }
+
+    // ===== Initialization =====
+    function init() {
+      populateSelect(document.getElementById('applicationType'), DROPDOWNS.applicationType, 'New application');
+      populateSelect(document.getElementById('sex'), DROPDOWNS.sex);
+      populateSelect(document.getElementById('certName'), DROPDOWNS.certName);
+      populateSelect(document.getElementById('nationality'), DROPDOWNS.nationality, 'Sri Lankan');
+      populateSelect(document.getElementById('applyingCountry'), DROPDOWNS.applyingCountry);
+      populateSelect(document.getElementById('maritalStatus'), DROPDOWNS.maritalStatus);
+      populateSelect(document.getElementById('reason'), DROPDOWNS.reason);
+      populateSelect(document.getElementById('diallingCode'), DROPDOWNS.diallingCode, 'Sri Lanka (+94)');
+      populateSelect(document.getElementById('postalCountry'), DROPDOWNS.postalCountry, 'Sri Lanka');
+
+      addResidenceBlock();
+      updateCitizenshipFieldState();
+      bindCopyDelegation();
+      bindChecklistStyling();
+
+      document.getElementById('passportIssueDate').addEventListener('change', () => {
+        updateDateBadge('passportIssueDate', 'passportIssueDateBadge');
+      });
+      document.getElementById('dob').addEventListener('change', updateDob);
+      document.getElementById('citizenshipDate').addEventListener('change', () => {
+        updateDateBadge('citizenshipDate', 'citizenshipDateBadge');
+      });
+      document.getElementById('nicNumber').addEventListener('input', validateNIC);
+      document.getElementById('certName').addEventListener('change', updateCertNameHint);
+      document.getElementById('nationality').addEventListener('change', updateCitizenshipFieldState);
+
+      document.getElementById('btnAddAddress').addEventListener('click', addResidenceBlock);
+      document.getElementById('btnResetMarks').addEventListener('click', resetCopyMarks);
+      document.getElementById('btnClear').addEventListener('click', clearFormAll);
+
+      document.getElementById('btnPrint').addEventListener('click', () => {
+        buildPrintView();
+        window.print();
+      });
+
+      // Also populate print view if user presses Ctrl+P directly
+      window.addEventListener('beforeprint', buildPrintView);
+    }
+
+    document.addEventListener('DOMContentLoaded', init);
+  </script>
+</body>
+</html>
